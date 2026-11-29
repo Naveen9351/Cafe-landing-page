@@ -5,7 +5,6 @@ import {
   Menu as MenuIcon,
   X,
   ArrowRight,
-  LogIn,
   Store
 } from "lucide-react";
 import ServiqLogo from "../brand/ServiqLogo";
@@ -108,7 +107,7 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
 
           {/* Right Action CTAs (Single Row) */}
           <div className={styles.rightActions}>
-            {user ? (
+            {user && (
               <a
                 href={`${MAIN_APP_URL}${user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}`}
                 className={styles.loginBtn}
@@ -116,15 +115,6 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
               >
                 <Store style={{ width: 12, height: 12 }} />
                 <span>Dashboard</span>
-              </a>
-            ) : (
-              <a
-                href={`${MAIN_APP_URL}/login`}
-                className={styles.loginBtn}
-                title="Restaurant Login Portal"
-              >
-                <LogIn style={{ width: 12, height: 12 }} />
-                <span>Restaurant Login</span>
               </a>
             )}
 
@@ -183,7 +173,7 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
           </div>
 
           <div className={`${styles.drawerItem} ${styles.mobileDrawerGrid}`}>
-            {user ? (
+            {user && (
               <a
                 href={`${MAIN_APP_URL}${user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}`}
                 onClick={closeDropdowns}
@@ -191,15 +181,6 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
               >
                 <Store style={{ width: 13, height: 13 }} />
                 <span>Dashboard</span>
-              </a>
-            ) : (
-              <a
-                href={`${MAIN_APP_URL}/login`}
-                onClick={closeDropdowns}
-                className={styles.drawerBtnLogin}
-              >
-                <LogIn style={{ width: 13, height: 13 }} />
-                <span>Restaurant Login</span>
               </a>
             )}
 
