@@ -1,0 +1,206 @@
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #e2e8f0 50%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerAnim 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmerAnim {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Table Matrix Skeleton Grid */
+.tableGridSkeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.tableCardSkeleton {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 95px;
+}
+
+/* Dish Grid Skeleton */
+.dishGridSkeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.dishCardSkeleton {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  min-height: 250px;
+}
+
+.dishImgWrapSkeleton {
+  height: 110px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.dishImgSkeleton {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.dishImageOverlaySkeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.dishCheckboxSkeleton {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.dishBadgeSkeleton {
+  width: 44px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.dishBodySkeleton {
+  padding: 8px 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dishTitleRowSkeleton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dishNameSkeleton {
+  width: 60%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.dishPriceSkeleton {
+  width: 38px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.dishVariantSkeleton {
+  width: 72px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.dishDescWrapSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 1px 0;
+}
+
+.dishDescLine1 {
+  width: 100%;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.dishDescLine2 {
+  width: 60%;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.dishBottomRowSkeleton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.dishToggleSkeleton {
+  width: 28px;
+  height: 16px;
+  border-radius: 100px;
+}
+
+.dishActionsSkeleton {
+  display: flex;
+  gap: 6px;
+}
+
+.dishBtnSkeleton {
+  width: 48px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+/* Metric Widgets Skeleton */
+.metricsGridSkeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metricCardSkeleton {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Generic Table Row Skeleton */
+.tableSkeletonRow {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tableSkeletonCell {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
