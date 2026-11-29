@@ -26,11 +26,11 @@ const ContactPage = lazy(() => import('./components/InfoPages').then(m => ({ def
 const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/legal/TermsOfService'));
 
-// Main App URL (http://localhost:3000 in dev, https://billing.dineviq.com in prod)
-export const MAIN_APP_URL = process.env.REACT_APP_MAIN_APP_URL || (
+// Main App URL (strictly https://billing.dineviq.com in production)
+export const MAIN_APP_URL = (
   typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://localhost:3000'
-    : 'https://billing.dineviq.com'
+    : (process.env.REACT_APP_MAIN_APP_URL || 'https://billing.dineviq.com')
 );
 
 // Seamless redirect to main web application
