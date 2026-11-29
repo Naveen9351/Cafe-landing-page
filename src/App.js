@@ -33,11 +33,15 @@ export const MAIN_APP_URL = (
     : (process.env.REACT_APP_MAIN_APP_URL || 'https://billing.dineviq.com')
 );
 
-// Seamless redirect to main web application
-const ExternalAppRedirect = ({ path = '/login' }) => {
+// Seamless redirect to main web application (preserves query params & hashes like ?tenantId=...&t=...)
+const ExternalAppRedirect = ({ path, preserveCurrentPath = false }) => {
   React.useEffect(() => {
-    window.location.href = `${MAIN_APP_URL}${path}`;
-  }, [path]);
+    const search = typeof window !== 'undefined' ? (window.location.search || '') : '';
+    const hash = typeof window !== 'undefined' ? (window.location.hash || '') : '';
+    const currentPathname = typeof window !== 'undefined' ? window.location.pathname : '';
+    const targetPath = preserveCurrentPath ? currentPathname : (path || currentPathname || '/login');
+    window.location.replace(`${MAIN_APP_URL}${targetPath}${search}${hash}`);
+  }, [path, preserveCurrentPath]);
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', fontFamily: 'sans-serif', color: '#063D32' }}>
@@ -84,6 +88,15 @@ function App() {
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/terms" element={<TermsOfService />} />
+
+            {/* Customer Ordering & Table QR Redirects to Main App (Preserves ?tenantId=...&t=...) */}
+            <Route path="/menu" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/menu/*" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/cart" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/history" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/profile" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/order/*" element={<ExternalAppRedirect preserveCurrentPath />} />
+            <Route path="/bill/*" element={<ExternalAppRedirect preserveCurrentPath />} />
 
             {/* Auth & Portal Redirects to Main App */}
             <Route path="/login" element={<ExternalAppRedirect path="/login" />} />

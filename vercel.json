@@ -1,0 +1,80 @@
+{
+  "redirects": [
+    {
+      "source": "/menu",
+      "destination": "https://billing.dineviq.com/menu",
+      "permanent": true
+    },
+    {
+      "source": "/menu/(.*)",
+      "destination": "https://billing.dineviq.com/menu/$1",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "https://billing.dineviq.com/cart",
+      "permanent": true
+    },
+    {
+      "source": "/history",
+      "destination": "https://billing.dineviq.com/history",
+      "permanent": true
+    },
+    {
+      "source": "/profile",
+      "destination": "https://billing.dineviq.com/profile",
+      "permanent": true
+    },
+    {
+      "source": "/order/(.*)",
+      "destination": "https://billing.dineviq.com/order/$1",
+      "permanent": true
+    },
+    {
+      "source": "/bill/(.*)",
+      "destination": "https://billing.dineviq.com/bill/$1",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "https://billing.dineviq.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/register",
+      "destination": "https://billing.dineviq.com/register",
+      "permanent": false
+    },
+    {
+      "source": "/register-business",
+      "destination": "https://billing.dineviq.com/register",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "https://billing.dineviq.com/admin/dashboard",
+      "permanent": false
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "https://billing.dineviq.com/admin/$1",
+      "permanent": false
+    },
+    {
+      "source": "/super-admin",
+      "destination": "https://billing.dineviq.com/super-admin",
+      "permanent": false
+    },
+    {
+      "source": "/super-admin/(.*)",
+      "destination": "https://billing.dineviq.com/super-admin/$1",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
