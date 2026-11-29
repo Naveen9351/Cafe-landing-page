@@ -11,6 +11,7 @@ import {
 import ServiqLogo from "../brand/ServiqLogo";
 import { useAuth } from "../../context/AuthContext";
 import styles from "../../styles/Navbar.module.css";
+import { MAIN_APP_URL } from "../../App";
 
 export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
   const triggerDemo = onOpenDemo || onOpenDemoModal;
@@ -108,23 +109,23 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
           {/* Right Action CTAs (Single Row) */}
           <div className={styles.rightActions}>
             {user ? (
-              <Link
-                to={user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}
+              <a
+                href={`${MAIN_APP_URL}${user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}`}
                 className={styles.loginBtn}
                 title="Restaurant Dashboard"
               >
                 <Store style={{ width: 12, height: 12 }} />
                 <span>Dashboard</span>
-              </Link>
+              </a>
             ) : (
-              <Link
-                to="/login"
+              <a
+                href={`${MAIN_APP_URL}/login`}
                 className={styles.loginBtn}
                 title="Restaurant Login Portal"
               >
                 <LogIn style={{ width: 12, height: 12 }} />
                 <span>Restaurant Login</span>
-              </Link>
+              </a>
             )}
 
             {triggerDemo ? (
@@ -183,23 +184,23 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
 
           <div className={`${styles.drawerItem} ${styles.mobileDrawerGrid}`}>
             {user ? (
-              <Link
-                to={user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}
+              <a
+                href={`${MAIN_APP_URL}${user.role === 'super_admin' ? '/super-admin' : '/admin/dashboard'}`}
                 onClick={closeDropdowns}
                 className={styles.drawerBtnLogin}
               >
                 <Store style={{ width: 13, height: 13 }} />
                 <span>Dashboard</span>
-              </Link>
+              </a>
             ) : (
-              <Link
-                to="/login"
+              <a
+                href={`${MAIN_APP_URL}/login`}
                 onClick={closeDropdowns}
                 className={styles.drawerBtnLogin}
               >
                 <LogIn style={{ width: 13, height: 13 }} />
                 <span>Restaurant Login</span>
-              </Link>
+              </a>
             )}
 
             {triggerDemo ? (
