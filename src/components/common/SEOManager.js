@@ -5,8 +5,8 @@ import { trackPageView } from '../../utils/activityTracker';
 
 const SEO_MAP = {
   '/': {
-    title: 'DineviQ — Autonomous Restaurant & Cafe OS | QR Dining, KDS & POS',
-    description: 'DineviQ (dineviq.com) is the premier autonomous AI restaurant management operating system in India. Zero-latency QR table ordering, live KDS, cloud POS, and UPI billing.'
+    title: 'DineviQ Restaurant & Cafe Management Software | POS, QR & KDS',
+    description: 'DineviQ helps restaurants and cafes manage POS billing, QR ordering, kitchen display screens, and inventory from one platform.'
   },
   '/login': {
     title: 'Restaurant Login | DineviQ Cloud Billing & POS Portal',
@@ -25,8 +25,8 @@ const SEO_MAP = {
     description: 'DineviQ adapts to specialty cafes, bakeries, high-volume fast-food counters, fine dining restaurants, and multi-brand cloud kitchens across India.'
   },
   '/pricing': {
-    title: 'Pricing Plans in ₹ INR | DineviQ — Autonomous Restaurant Software',
-    description: 'Pricing Plans. Transparent restaurant tech pricing in Indian Rupees (₹) starting at ₹199/mo with zero hidden fees and unlimited tables.'
+    title: 'Restaurant POS Software Pricing from INR 499/month | DineviQ',
+    description: 'Compare DineviQ restaurant and cafe software plans. POS billing plans start at INR 499 per month; check each plan for included features.'
   },
   '/demo': {
     title: 'Schedule a Live 1-on-1 Walkthrough | DineviQ Restaurant OS',
@@ -43,6 +43,10 @@ const SEO_MAP = {
   '/features/pos-billing': {
     title: 'Cloud POS & Thermal Receipt Printer | DineviQ',
     description: 'High-speed cloud POS billing in Indian Rupees with 80mm/58mm thermal receipts, split payments, and Khata ledger management.'
+  },
+  '/features/kitchen-ops': {
+    title: 'Kitchen Display System (KDS) for Restaurants | DineviQ',
+    description: 'Coordinate restaurant kitchen orders across preparation stations with DineviQ Kitchen Display System. Explore the workflow and book a demo.'
   },
   '/features/inventory': {
     title: 'Automatic Recipe Inventory & Wastage Depletion | DineviQ',
@@ -72,10 +76,11 @@ export default function SEOManager() {
   useEffect(() => {
     const isBilling = isBillingOrAdminSubdomain();
     const pathname = location.pathname;
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/';
 
-    let config = SEO_MAP[pathname] || {
-      title: 'DineviQ — Autonomous Restaurant & Cafe OS',
-      description: 'DineviQ (dineviq.com) is the autonomous AI restaurant management operating system.'
+    let config = SEO_MAP[normalizedPath] || {
+      title: 'DineviQ Restaurant & Cafe Management Software',
+      description: 'DineviQ helps restaurants and cafes manage POS billing, QR ordering, kitchen operations, and inventory.'
     };
 
     if (isBilling || pathname === '/login') {
@@ -85,9 +90,18 @@ export default function SEOManager() {
       };
     }
 
-    const canonicalHref = isBilling 
-      ? 'https://billing.dineviq.com/' 
-      : (pathname === '/login' ? 'https://billing.dineviq.com/' : `https://www.dineviq.com${pathname === '/' ? '' : pathname}`);
+    const aliasPath = ({
+      '/book-demo': '/demo',
+      '/privacy': '/privacy-policy',
+      '/terms': '/terms-of-service',
+      '/whatsapp': '/'
+    })[normalizedPath] || normalizedPath;
+    const billingPath = /^\/(login|register|register-business|admin|super-admin|menu|cart|history|profile|order|bill)(\/|$)/.test(aliasPath);
+    const canonicalHref = isBilling
+      ? 'https://billing.dineviq.com/'
+      : billingPath
+        ? 'https://billing.dineviq.com' + aliasPath
+        : 'https://www.dineviq.com' + (aliasPath === '/' ? '' : aliasPath);
 
     // 1. Update Document Title
     document.title = config.title;
@@ -115,6 +129,7 @@ export default function SEOManager() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
+    canonical.setAttribute('href', canonicalHref);
     // 5. Automatically log visitor traffic & route activity
     trackPageView(pathname);
   }, [location.pathname]);
