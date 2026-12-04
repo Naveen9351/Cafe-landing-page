@@ -274,9 +274,9 @@ export default function HeroSection({ onOpenDemoModal, onOpenDemo }) {
                 <span>DINEVIQ 2026 AI OS • Autonomous Restaurant Platform</span>
               </div>
 
-              {/* Dynamic Headline with Active Typewriter (Reduced Size, Left-aligned, Unbreakable) */}
+              {/* Stable descriptive heading with rotating product capabilities */}
               <h1 ref={titleRef} className={styles.heroTitle}>
-                The Autonomous OS for{" "}
+                DineviQ Restaurant &amp; Cafe Software{" "}
                 <br />
                 <span className={styles.typingPhraseWrapper}>
                   <span className={`${styles.typingPhrase} gradient-text`}>
