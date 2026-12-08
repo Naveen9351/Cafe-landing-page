@@ -47,12 +47,11 @@ export default function BeforeAfterSection() {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current,
-          { opacity: 0, y: 32, filter: "blur(10px)" },
+          { opacity: 0.9, y: 20 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.85,
+            duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -67,12 +66,11 @@ export default function BeforeAfterSection() {
       if (tableCardRef.current) {
         gsap.fromTo(
           tableCardRef.current,
-          { opacity: 0.25, y: 65, scale: 0.94, filter: "blur(6px)" },
+          { opacity: 0.85, y: 40, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            filter: "blur(0px)",
             ease: "none",
             scrollTrigger: {
               trigger: tableCardRef.current,
@@ -88,13 +86,12 @@ export default function BeforeAfterSection() {
       if (rowsRef.current.length) {
         gsap.fromTo(
           rowsRef.current,
-          { opacity: 0, y: 16, filter: "blur(4px)" },
+          { opacity: 0.9, y: 12 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            stagger: 0.08,
-            duration: 0.6,
+            stagger: 0.06,
+            duration: 0.5,
             ease: "power2.out",
             scrollTrigger: {
               trigger: tableCardRef.current,
@@ -109,7 +106,7 @@ export default function BeforeAfterSection() {
       if (mobileCardsRef.current?.children) {
         gsap.fromTo(
           mobileCardsRef.current.children,
-          { opacity: 0, y: 22, scale: 0.96 },
+          { opacity: 0.9, y: 16, scale: 0.97 },
           {
             opacity: 1,
             y: 0,

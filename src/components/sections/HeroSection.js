@@ -16,7 +16,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LiveConnectedSimulator from "../interactive/LiveConnectedSimulator";
-import heroImg from "../../assets/hero-dineviq-3d-ecosystem-transparent.png";
+import heroImg from "../../assets/hero-dineviq-3d-ecosystem-transparent.webp";
 import styles from "../../styles/HeroSection.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,8 +45,8 @@ const MARQUEE_ITEMS = [
 export default function HeroSection({ onOpenDemoModal, onOpenDemo }) {
   const triggerDemo = onOpenDemo || onOpenDemoModal;
 
-  // Typewriter states
-  const [displayText, setDisplayText] = useState("");
+  // Typewriter states (initialized with full phrase for instant SEO/LCP visibility)
+  const [displayText, setDisplayText] = useState(ROTATING_PHRASES[0]);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [typingSpeed, setTypingSpeed] = useState(60);
@@ -77,15 +77,15 @@ export default function HeroSection({ onOpenDemoModal, onOpenDemo }) {
       if (titleRef.current) {
         gsap.fromTo(
           titleRef.current,
-          { opacity: 0, y: 26, filter: "blur(10px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.0, delay: 0.1, ease: "power3.out" }
+          { opacity: 1, y: 12 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }
         );
       }
       if (subtitleRef.current) {
         gsap.fromTo(
           subtitleRef.current,
-          { opacity: 0, y: 20, filter: "blur(8px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, delay: 0.25, ease: "power3.out" }
+          { opacity: 1, y: 10 },
+          { opacity: 1, y: 0, duration: 0.7, delay: 0.1, ease: "power3.out" }
         );
       }
       if (ctaRef.current?.children) {
@@ -214,13 +214,19 @@ export default function HeroSection({ onOpenDemoModal, onOpenDemo }) {
   useEffect(() => {
     const currentPhrase = ROTATING_PHRASES[phraseIndex];
 
+    let pauseTimer;
     const handleType = () => {
       if (!isDeleting) {
-        setDisplayText(currentPhrase.substring(0, displayText.length + 1));
+        if (displayText === currentPhrase) {
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2500);
+          return;
+        }
+        const nextText = currentPhrase.substring(0, displayText.length + 1);
+        setDisplayText(nextText);
         setTypingSpeed(45);
 
-        if (displayText.length + 1 === currentPhrase.length) {
-          setTimeout(() => setIsDeleting(true), 2500);
+        if (nextText.length === currentPhrase.length) {
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2500);
         }
       } else {
         setDisplayText(currentPhrase.substring(0, displayText.length - 1));
@@ -235,7 +241,10 @@ export default function HeroSection({ onOpenDemoModal, onOpenDemo }) {
     };
 
     const timer = setTimeout(handleType, typingSpeed);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, phraseIndex, typingSpeed]);
 
   // Doubled items for seamless marquee loop

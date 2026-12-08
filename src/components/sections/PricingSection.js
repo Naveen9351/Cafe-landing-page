@@ -18,12 +18,11 @@ export default function PricingSection({ onOpenDemo }) {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current,
-          { opacity: 0, y: 32, filter: "blur(8px)" },
+          { opacity: 0.9, y: 20 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.85,
+            duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -38,12 +37,11 @@ export default function PricingSection({ onOpenDemo }) {
       if (pricingCardRef.current) {
         gsap.fromTo(
           pricingCardRef.current,
-          { opacity: 0.25, y: 60, scale: 0.94, filter: "blur(6px)" },
+          { opacity: 0.85, y: 40, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            filter: "blur(0px)",
             ease: "none",
             scrollTrigger: {
               trigger: pricingCardRef.current,

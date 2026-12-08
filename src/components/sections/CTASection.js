@@ -79,39 +79,39 @@ export default function CTASection({ onOpenDemo }) {
         if (badgeRef.current) {
           contentTl.fromTo(
             badgeRef.current,
-            { opacity: 0, scale: 0.9, y: 12 },
-            { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }
+            { opacity: 0.9, scale: 0.94, y: 10 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }
           );
         }
         if (titleRef.current) {
           contentTl.fromTo(
             titleRef.current,
-            { opacity: 0, y: 22, filter: "blur(10px)" },
-            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out" },
+            { opacity: 0.95, y: 16 },
+            { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
             "-=0.4"
           );
         }
         if (subtitleRef.current) {
           contentTl.fromTo(
             subtitleRef.current,
-            { opacity: 0, y: 18, filter: "blur(6px)" },
-            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out" },
+            { opacity: 0.95, y: 14 },
+            { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
             "-=0.4"
           );
         }
         if (actionsRef.current?.children) {
           contentTl.fromTo(
             actionsRef.current.children,
-            { opacity: 0, y: 16, scale: 0.96 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" },
+            { opacity: 0.9, y: 12, scale: 0.97 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
             "-=0.3"
           );
         }
         if (propsRef.current?.children) {
           contentTl.fromTo(
             propsRef.current.children,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+            { opacity: 0.9, y: 10 },
+            { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "power2.out" },
             "-=0.3"
           );
         }

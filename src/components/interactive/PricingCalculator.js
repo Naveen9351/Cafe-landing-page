@@ -32,7 +32,7 @@ export default function PricingCalculator({
       if (gridRef.current?.children) {
         gsap.fromTo(
           gridRef.current.children,
-          { opacity: 0, y: 28, scale: 0.96 },
+          { opacity: 0.9, y: 20, scale: 0.97 },
           {
             opacity: 1,
             y: 0,

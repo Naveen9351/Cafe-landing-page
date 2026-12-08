@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import {
   Phone,
   Mail,
-  ShieldCheck
+  ShieldCheck,
+  Linkedin,
+  Instagram
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,7 +24,7 @@ export default function Footer({ onOpenDemoModal, onOpenDemo }) {
       if (gridRef.current?.children) {
         gsap.fromTo(
           gridRef.current.children,
-          { opacity: 0, y: 24 },
+          { opacity: 0.9, y: 18 },
           {
             opacity: 1,
             y: 0,
@@ -74,15 +76,43 @@ export default function Footer({ onOpenDemoModal, onOpenDemo }) {
                 <Phone style={{ width: 14, height: 14, color: "var(--color-emerald)", flexShrink: 0 }} />
                 <span>+91 96801 32562 <span className={styles.supportTag}>(WhatsApp Support)</span></span>
               </a>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '6px' }}>
+                <a
+                  href="https://www.linkedin.com/company/dineviq"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label="DineviQ on LinkedIn"
+                  className={styles.contactItem}
+                >
+                  <Linkedin style={{ width: 15, height: 15, color: "#38bdf8", flexShrink: 0 }} />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/dineviq._"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label="DineviQ on Instagram"
+                  className={styles.contactItem}
+                >
+                  <Instagram style={{ width: 15, height: 15, color: "#f472b6", flexShrink: 0 }} />
+                  <span>Instagram</span>
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Clean Column 1: Navigation */}
           <div>
-            <h4 className={styles.colTitle}>Navigation</h4>
+            <h4 className={styles.colTitle}>Company</h4>
             <div className={styles.linkList}>
               <Link to="/pricing" className={styles.footerLink}>
-                Pricing
+                Pricing Plans
+              </Link>
+              <Link to="/products" className={styles.footerLink}>
+                Products Suite
+              </Link>
+              <Link to="/solutions" className={styles.footerLink}>
+                Solutions
               </Link>
               <Link to="/about" className={styles.footerLink}>
                 About Us
@@ -106,6 +136,28 @@ export default function Footer({ onOpenDemoModal, onOpenDemo }) {
             </div>
           </div>
 
+          {/* Clean Column 2: Platform Features (Internal Sitelinks) */}
+          <div>
+            <h4 className={styles.colTitle}>Platform</h4>
+            <div className={styles.linkList}>
+              <Link to="/features/pos-billing" className={styles.footerLink}>
+                Cloud POS &amp; Billing
+              </Link>
+              <Link to="/features/kitchen-ops" className={styles.footerLink}>
+                Kitchen Display (KDS)
+              </Link>
+              <Link to="/features/inventory" className={styles.footerLink}>
+                Recipe Inventory
+              </Link>
+              <Link to="/features/crm-loyalty" className={styles.footerLink}>
+                WhatsApp CRM &amp; Loyalty
+              </Link>
+              <Link to="/features/ai-copilot" className={styles.footerLink}>
+                AI Copilot
+              </Link>
+            </div>
+          </div>
+
           {/* Mobile Direct Contact (Moved Below Navigation as Requested) */}
           <div className={styles.mobileContactList}>
             <a href="mailto:support@dineviq.com" className={styles.contactItem}>
@@ -121,6 +173,28 @@ export default function Footer({ onOpenDemoModal, onOpenDemo }) {
               <Phone style={{ width: 14, height: 14, color: "var(--color-emerald)", flexShrink: 0 }} />
               <span>+91 96801 32562</span>
             </a>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '4px' }}>
+              <a
+                href="https://www.linkedin.com/company/dineviq"
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="DineviQ on LinkedIn"
+                className={styles.contactItem}
+              >
+                <Linkedin style={{ width: 14, height: 14, color: "#38bdf8", flexShrink: 0 }} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://www.instagram.com/dineviq._"
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="DineviQ on Instagram"
+                className={styles.contactItem}
+              >
+                <Instagram style={{ width: 14, height: 14, color: "#f472b6", flexShrink: 0 }} />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
           {/* Clean Column 2: Trust & SLA Card (Hidden on Mobile) */}

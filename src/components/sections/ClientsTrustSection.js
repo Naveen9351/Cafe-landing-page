@@ -20,12 +20,11 @@ export default function ClientsTrustSection({ onOpenDemo }) {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current,
-          { opacity: 0, y: 30, filter: "blur(8px)" },
+          { opacity: 0.9, y: 20 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.8,
+            duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -40,13 +39,12 @@ export default function ClientsTrustSection({ onOpenDemo }) {
       if (featuredRef.current) {
         gsap.fromTo(
           featuredRef.current,
-          { opacity: 0, y: 40, scale: 0.95, filter: "blur(6px)" },
+          { opacity: 0.9, y: 28, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            filter: "blur(0px)",
-            duration: 0.85,
+            duration: 0.75,
             ease: "power3.out",
             scrollTrigger: {
               trigger: featuredRef.current,
@@ -61,13 +59,13 @@ export default function ClientsTrustSection({ onOpenDemo }) {
       if (starGroupRef.current?.children) {
         gsap.fromTo(
           starGroupRef.current.children,
-          { opacity: 0, scale: 0.3, rotate: -25 },
+          { opacity: 0.9, scale: 0.7, rotate: -15 },
           {
             opacity: 1,
             scale: 1,
             rotate: 0,
-            duration: 0.5,
-            stagger: 0.08,
+            duration: 0.45,
+            stagger: 0.07,
             ease: "back.out(2.2)",
             scrollTrigger: {
               trigger: featuredRef.current,
@@ -82,13 +80,13 @@ export default function ClientsTrustSection({ onOpenDemo }) {
       if (metricsRef.current?.children) {
         gsap.fromTo(
           metricsRef.current.children,
-          { opacity: 0, y: 18, scale: 0.95 },
+          { opacity: 0.9, y: 14, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.6,
-            stagger: 0.09,
+            duration: 0.55,
+            stagger: 0.08,
             ease: "power2.out",
             scrollTrigger: {
               trigger: metricsRef.current,
@@ -103,7 +101,7 @@ export default function ClientsTrustSection({ onOpenDemo }) {
       if (secondaryRef.current?.children) {
         gsap.fromTo(
           secondaryRef.current.children,
-          { opacity: 0, y: 30, scale: 0.96 },
+          { opacity: 0.9, y: 20, scale: 0.97 },
           {
             opacity: 1,
             y: 0,

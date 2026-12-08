@@ -1,4 +1,4 @@
-const CACHE_NAME = 'serviq-pwa-v1';
+const CACHE_NAME = 'dineviq-landing-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -51,8 +51,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle API requests: Network first, don't cache mutating requests
-  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/socket.io')) {
+  // Handle API, Socket, and SEO files: Network only
+  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/socket.io') || url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
     return;
   }
 

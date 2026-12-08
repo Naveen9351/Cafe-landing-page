@@ -67,6 +67,22 @@ const SEO_MAP = {
   '/register': {
     title: 'Register Your Restaurant & Cafe | DineviQ',
     description: 'Join 500+ restaurants growing with DineviQ. Setup your brand, tables, and live digital menu in less than 5 minutes.'
+  },
+  '/careers': {
+    title: 'Careers at DineviQ | Join Our Team',
+    description: 'Explore engineering, product, and growth career opportunities at DineviQ Technologies.'
+  },
+  '/press-kit': {
+    title: 'DineviQ Press Kit & Brand Assets',
+    description: 'Download official DineviQ brand logos, product descriptions, and media resources.'
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | DineviQ',
+    description: 'Read the DineviQ Privacy Policy covering data protection, security, and merchant/diner privacy practices.'
+  },
+  '/terms-of-service': {
+    title: 'Terms of Service | DineviQ',
+    description: 'Read the DineviQ Terms of Service governing platform subscriptions, POS usage, and merchant accounts.'
   }
 };
 
@@ -112,7 +128,7 @@ export default function SEOManager() {
       metaDesc.setAttribute('content', config.description);
     }
 
-    // 3. Update OpenGraph Title & URL
+    // 3. Update OpenGraph & Twitter Meta Tags
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', config.title);
 
@@ -121,6 +137,15 @@ export default function SEOManager() {
 
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
+
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', config.title);
+
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', config.description);
+
+    const twUrl = document.querySelector('meta[name="twitter:url"]');
+    if (twUrl) twUrl.setAttribute('content', canonicalHref);
 
     // 4. Update Canonical Link
     let canonical = document.querySelector('link[rel="canonical"]');

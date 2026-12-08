@@ -29,12 +29,11 @@ export default function FAQSection({ onOpenDemo }) {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current,
-          { opacity: 0, y: 32, filter: "blur(10px)" },
+          { opacity: 0.9, y: 20 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.85,
+            duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -49,13 +48,13 @@ export default function FAQSection({ onOpenDemo }) {
       if (filterRef.current) {
         gsap.fromTo(
           filterRef.current.children,
-          { opacity: 0, y: 18, scale: 0.92 },
+          { opacity: 0.9, y: 14, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.6,
-            stagger: 0.07,
+            duration: 0.55,
+            stagger: 0.06,
             ease: "back.out(1.6)",
             scrollTrigger: {
               trigger: filterRef.current,
@@ -70,13 +69,12 @@ export default function FAQSection({ onOpenDemo }) {
       if (faqListRef.current) {
         gsap.fromTo(
           faqListRef.current.children,
-          { opacity: 0, y: 28, scale: 0.98, filter: "blur(4px)" },
+          { opacity: 0.9, y: 18, scale: 0.98 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            filter: "blur(0px)",
-            duration: 0.65,
+            duration: 0.6,
             stagger: 0.08,
             ease: "power2.out",
             scrollTrigger: {

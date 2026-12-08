@@ -69,6 +69,22 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
 
           {/* Desktop Navigation Links (Single Row) */}
           <nav className={styles.navLinks}>
+            <Link
+              to="/products"
+              onClick={closeDropdowns}
+              className={`${styles.navBtn} ${pathname === "/products" ? styles.navBtnActive : ""}`}
+            >
+              Products
+            </Link>
+
+            <Link
+              to="/solutions"
+              onClick={closeDropdowns}
+              className={`${styles.navBtn} ${pathname === "/solutions" ? styles.navBtnActive : ""}`}
+            >
+              Solutions
+            </Link>
+
             {/* Direct Links */}
             <Link
               to="/pricing"
@@ -157,6 +173,12 @@ export default function Navbar({ onOpenDemoModal, onOpenDemo }) {
       {/* Mobile Drawer with Staggered Entrance Animation & 2-Col Button Grid */}
       {mobileMenuOpen && (
         <div className={styles.mobileDrawer}>
+          <div className={styles.drawerItem}>
+            <Link to="/products" onClick={closeDropdowns} className={styles.navBtn}>Products</Link>
+          </div>
+          <div className={styles.drawerItem}>
+            <Link to="/solutions" onClick={closeDropdowns} className={styles.navBtn}>Solutions</Link>
+          </div>
           <div className={styles.drawerItem}>
             <Link to="/pricing" onClick={closeDropdowns} className={styles.navBtn}>Pricing</Link>
           </div>

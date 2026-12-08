@@ -51,12 +51,11 @@ export default function FoundersCasualSection() {
       if (headerRef.current) {
         gsap.fromTo(
           headerRef.current,
-          { opacity: 0, y: 30, filter: "blur(8px)" },
+          { opacity: 0.9, y: 20 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.8,
+            duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -71,15 +70,14 @@ export default function FoundersCasualSection() {
       if (cardsRef.current && cardsRef.current.children) {
         gsap.fromTo(
           cardsRef.current.children,
-          { opacity: 0, y: 36, rotateX: 6, scale: 0.95, filter: "blur(6px)" },
+          { opacity: 0.9, y: 24, rotateX: 4, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             rotateX: 0,
             scale: 1,
-            filter: "blur(0px)",
-            duration: 0.75,
-            stagger: 0.14,
+            duration: 0.7,
+            stagger: 0.12,
             ease: "power3.out",
             scrollTrigger: {
               trigger: cardsRef.current,
@@ -94,7 +92,7 @@ export default function FoundersCasualSection() {
       if (bannerRef.current) {
         gsap.fromTo(
           bannerRef.current,
-          { opacity: 0, y: 24, scale: 0.98 },
+          { opacity: 0.9, y: 18, scale: 0.98 },
           {
             opacity: 1,
             y: 0,
